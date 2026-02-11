@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Khushi, Will You Be My Valorantine?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.95);
+      border: 3px solid #fcfcfc;
+      border-radius: 10px;
+      padding: 25px 30px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(238, 170, 170, 0.5);
+      max-width: 440px;
+      width: 92%;
+      animation: float 3s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      color: #22d3ee;
+      margin-bottom: 10px;
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+    }
+
+    p {
+      color: #e5e7eb;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .agents {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 15px 0 15px;
+    }
+
+    .agents img {
+      width: 120px;
+      border-radius: 14px;
+      border: 2px solid #000000;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s;
+    }
+
+    .agents img:hover {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .meme {
+      font-size: 14px;
+      color: #000000;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #020617;
+      font-weight: bold;
+      transition: 0.2s;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+    }
+
+    button:hover {
+      transform: scale(1.1) rotate(1deg);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 1);
+    }
+
+    .no-btn {
+      background: #ff0026;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+      position: absolute;
+    }
+
+    .result {
+      margin-top: 18px;
+      font-size: 18px;
+      color: #a5f3fc;
+      min-height: 28px;
+      font-weight: bold;
+    }
+
+    .heart {
+      position: absolute;
+      color: #fb7185;
+      font-size: 20px;
+      animation: rise 3s linear forwards;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-180px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Victory Overlay */
+    .victory {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #22d3ee, #020617);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .victory.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .victory h2 {
+      font-size: 64px;
+      margin: 0;
+      color: #fff;
+      text-shadow: 0 0 30px rgba(255,255,255,0.8);
+      animation: pop 0.8s ease-out;
+    }
+
+    .victory p {
+      font-size: 22px;
+      margin-top: 10px;
+      color: #e5faff;
+      text-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sounds -->
+  <audio id="clickSound" src="click.mp3"></audio>
+  <audio id="winSound" src="win.mp3"></audio>
+
+  <!-- Victory Screen -->
+  <div class="victory" id="victoryScreen">
+    <h2>VICTORY! 🎉</h2>
+    <p>GG EZ Best duo unlocked: Susii + me <3</p>
+    <p>  = S--Tier sherrrr i love youuu 😎✨</p>
+  </div>
+
+  <div class="card" id="card">
+    <h1>susii musii, will you be my Valorantine?🌻</h1>
+    <p>
+      Even when I’m bad at the game, you still make every match feel like a win,  
+      I don’t need perfect aim, I just need you as my duo for forever. 😁
+    </p>
+
+    <div class="agents">
+      <img src="fceb4022e11d607de3f1c35d9fc844bb.jpg" alt="Jett">
+      <img src="GgiZAwJaAAAKdJY.jpg" alt="Clove">
+    </div>
+
+    <div class="meme">
+      Duo plan: steal each other’s kills,  
+      and blame lag together forever, look cute while losing 
+    </div>
+
+    <p>
+      So… will you duo with me, share snacks,  
+      and pretend we’re cracked at the game together? 😜
+    </p>
+
+    <button onclick="sayYes()">YES 💃🏼</button>
+    <button class="no-btn" id="noBtn">NO 😜</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const clickSound = document.getElementById("clickSound");
+    const winSound = document.getElementById("winSound");
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+    const victoryScreen = document.getElementById("victoryScreen");
+
+    function playClick() {
+      clickSound.currentTime = 0;
+      clickSound.play();
+    }
+
+    function sayYes() {
+      playClick();
+      winSound.currentTime = 0;
+      winSound.play();
+
+      document.getElementById("result").textContent =
+        "GG EZ 🙌 Best duo unlocked! Khushi + Me = S-Tier Cuties 😎✨";
+
+      // Show victory screen
+      victoryScreen.classList.add("show");
+
+      for (let i = 0; i < 40; i++) {
+        createHeart();
+      }
+    }
+
+    function moveNoButton() {
+      playClick();
+
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = cardRect.width - btnRect.width - 20;
+      const maxY = cardRect.height - btnRect.height - 20;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "30px";
+      heart.style.fontSize = (16 + Math.random() * 24) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
+    }
+
+    // Initial position
+    moveNoButton();
+  </script>
+
+</body>
+</html>
